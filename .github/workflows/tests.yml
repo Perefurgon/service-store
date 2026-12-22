@@ -1,0 +1,94 @@
+# CI: при каждом push проверяем стиль кода, миграции на настоящем MySQL и запускаем тесты
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+
+    services:
+      mysql:
+        image: mysql:8.4
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: 'yes'
+          MYSQL_DATABASE: service_store
+        ports: ['3306:3306']
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: mbstring, pdo_mysql, pdo_sqlite, gd
+          coverage: none
+
+      - run: composer install --no-interaction --prefer-dist
+      - name: Стиль кода
+        run: vendor/bin/pint --test
+      - name: Миграции и демо-данные на MySQL
+        run: php artisan migrate:fresh --seed --force
+        env:
+          DB_HOST: 127.0.0.1
+          DB_USERNAME: root
+          DB_PASSWORD: ''
+      - name: Тесты
+        run: php artisan test
+
+  docker:
+    name: Запуск в Docker
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+      - name: Собрать и запустить контейнеры
+        run: docker compose up -d --build --wait
+      - name: Сайт открывается, демо-данные загружены
+        run: |
+          curl --fail --silent --show-error --retry 30 --retry-delay 3 --retry-all-errors http://localhost:8080/services/notion | grep 'Рабочее пространство'
+          curl --fail --silent --show-error --retry 10 --retry-delay 3 --retry-all-errors --output /dev/null http://localhost:8081
+      - name: Тесты внутри контейнера не трогают данные сайта
+        run: |
+          docker compose exec -T app php artisan test
+          curl --fail --silent --show-error http://localhost:8080/services/notion | grep 'Рабочее пространство'
+      - name: После перезапуска данные на месте
+        run: |
+          docker compose down
+          docker compose up -d --build --wait
+          curl --fail --silent --show-error --retry 30 --retry-delay 3 --retry-all-errors http://localhost:8080/api/services | grep '"total":38'
+      - name: Запуск не меняет файлы проекта
+        run: git diff --exit-code
+      - name: Журналы при ошибке
+        if: failure()
+        run: docker compose logs
+
+  # Контейнеры с Linux на Windows-серверах GitHub не запускаются, поэтому здесь проверяется только Makefile
+  windows:
+    name: Makefile в cmd на Windows
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: cmd
+
+    steps:
+      - uses: actions/checkout@v4
+      - run: choco install make -y --no-progress
+      - name: В PATH нет sh.exe
+        run: |
+          set "PATH=C:\ProgramData\chocolatey\bin;C:\Windows\system32;C:\Windows"
+          make -n
+      - name: В PATH есть sh.exe из Git
+        run: |
+          set "PATH=C:\Program Files\Git\bin;C:\Program Files\Git\usr\bin;%PATH%"
+          where sh || exit /b 1
+          make down
+      - name: Файл docker-compose.yml читается
+        run: docker compose config --quiet
