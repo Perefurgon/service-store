@@ -1,0 +1,56 @@
+# Запуск всего проекта: make (или docker compose up -d --build --wait)
+# Значения ${...} берутся из файла .env
+name: service-store
+
+services:
+  app:
+    build: .
+    ports:
+      - "127.0.0.1:${APP_PORT:-8080}:80"
+    volumes:
+      - uploads:/var/www/html/public/uploads/screenshots
+      - type: bind
+        source: ./.env
+        target: /var/www/html/.env
+        read_only: true
+        bind:
+          create_host_path: false # без .env запуск остановится с понятной ошибкой
+    healthcheck:
+      test: ["CMD", "curl", "--fail", "--silent", "--output", "/dev/null", "http://localhost/up"]
+      interval: 5s
+      timeout: 5s
+      retries: 36
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    image: mysql:8.4
+    # порт наружу не открыт, поэтому другой MySQL на компьютере не мешает
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE}
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - mysql-data:/var/lib/mysql
+    healthcheck:
+      # 127.0.0.1: во время первой настройки MySQL по сети ещё недоступен, и проверка честно ждёт
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-u${DB_USERNAME}", "-p${DB_PASSWORD}"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  phpmyadmin:
+    image: phpmyadmin:5
+    ports:
+      - "127.0.0.1:${PMA_PORT:-8081}:80"
+    environment:
+      PMA_HOST: mysql
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+volumes:
+  mysql-data:
+  uploads:

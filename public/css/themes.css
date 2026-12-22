@@ -1,0 +1,73 @@
+/* ==========================================================================
+   Темы оформления. Все цвета задаются CSS-переменными.
+   - :root                       - светлая тема (по умолчанию);
+   - [data-theme="dark"]         - тёмная тема, выбранная пользователем;
+   - prefers-color-scheme: dark  - тёмная тема по настройке ОС, если пользователь ещё ничего не выбрал.
+   ========================================================================== */
+:root {
+    color-scheme: light;
+    --bg: #f6f7fb;
+    --surface: #ffffff;
+    --surface-2: #eef0f6;
+    --text: #1b1f2a;
+    --muted: #5d6678;
+    --border: #dde1ea;
+    --accent: #00b359;
+    --accent-hover: #00d96c;
+    --accent-contrast: #ffffff;
+    --accent-soft: #dcf7e8;
+    --success-bg: #e6f6ec;
+    --success-text: #176b3a;
+    --error-bg: #fdecec;
+    --error-text: #a12626;
+    --star: #f5a524;
+    --star-empty: #cfd4de;
+    --shadow: 0 1px 2px rgba(16, 24, 40, .06), 0 1px 3px rgba(16, 24, 40, .08);
+    --shadow-hover: 0 6px 18px rgba(16, 24, 40, .12);
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0f1117;
+    --surface: #181b24;
+    --surface-2: #222632;
+    --text: #e7e9ee;
+    --muted: #9aa3b5;
+    --border: #2c3140;
+    --accent: #00d96c;
+    --accent-hover: #4de699;
+    --accent-contrast: #0f1117;
+    --accent-soft: #103a26;
+    --success-bg: #12301f;
+    --success-text: #7ddc9f;
+    --error-bg: #3a1717;
+    --error-text: #ff9a9a;
+    --star: #f7b955;
+    --star-empty: #3a4050;
+    --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+    --shadow-hover: 0 6px 18px rgba(0, 0, 0, .5);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        color-scheme: dark;
+        --bg: #0f1117;
+        --surface: #181b24;
+        --surface-2: #222632;
+        --text: #e7e9ee;
+        --muted: #9aa3b5;
+        --border: #2c3140;
+        --accent: #00d96c;
+        --accent-hover: #4de699;
+        --accent-contrast: #0f1117;
+        --accent-soft: #103a26;
+        --success-bg: #12301f;
+        --success-text: #7ddc9f;
+        --error-bg: #3a1717;
+        --error-text: #ff9a9a;
+        --star: #f7b955;
+        --star-empty: #3a4050;
+        --shadow: 0 1px 2px rgba(0, 0, 0, .4);
+        --shadow-hover: 0 6px 18px rgba(0, 0, 0, .5);
+    }
+}

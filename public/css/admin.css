@@ -1,0 +1,46 @@
+/* Стили админки */
+.admin { display: grid; grid-template-columns: 220px 1fr; gap: 28px; align-items: start; }
+.admin-nav { display: grid; gap: 2px; position: sticky; top: 84px; }
+.admin-nav__title { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 0 8px 10px; }
+.admin-nav a { padding: 9px 12px; border-radius: 8px; color: var(--text); }
+.admin-nav a:hover { background: var(--surface-2); text-decoration: none; }
+.admin-nav a.active { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.admin-content { min-width: 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 14px; margin-bottom: 24px; }
+.stat { display: flex; flex-direction: column; color: var(--muted); }
+.stat:hover { text-decoration: none; border-color: var(--accent); }
+.stat__value { font-size: 2.2rem; font-weight: 800; color: var(--text); line-height: 1.1; }
+.stat--accent .stat__value { color: var(--accent); }
+
+.table-wrap { overflow-x: auto; background: var(--surface); border: 1px solid var(--border); border-radius: 14px; }
+.table { width: 100%; border-collapse: collapse; font-size: .93rem; }
+.table th, .table td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+.table th { background: var(--surface-2); font-weight: 600; }
+.table tr:last-child td { border-bottom: 0; }
+.table tr.is-muted td { opacity: .55; }
+.table__actions { white-space: nowrap; text-align: right !important; }
+.table__actions > * { display: inline-block; margin-left: 12px; }
+.admin-content h2 { margin-top: 28px; }
+
+.tabs { display: flex; gap: 6px; margin-bottom: 16px; flex-wrap: wrap; }
+.tabs a { padding: 6px 14px; border-radius: 999px; border: 1px solid var(--border); color: var(--text); }
+.tabs a.active { background: var(--accent); border-color: var(--accent); color: var(--accent-contrast); }
+.tabs a:hover { text-decoration: none; }
+
+.feedback-item { margin-bottom: 12px; }
+.status-form { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.status-form label { margin: 0; }
+.status-form select { width: auto; padding: 6px 10px; }
+
+.admin-shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 12px; margin-bottom: 16px; }
+.admin-shot { padding: 10px; margin: 0; }
+.admin-shot img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 8px; }
+.admin-shot form { margin-top: 4px; }
+.upload-form { max-width: 520px; }
+
+@media (max-width: 860px) {
+    .admin { grid-template-columns: 1fr; }
+    .admin-nav { position: static; display: flex; flex-wrap: wrap; }
+    .admin-nav__title { width: 100%; }
+}
