@@ -2,7 +2,7 @@
     <div class="container site-header__inner">
         <a class="logo" href="{{ route('home') }}">
             <img src="{{ asset('img/logo.svg') }}" alt="" width="32" height="32">
-            <span>Магазин&nbsp;сервисов</span>
+            <span>Каталог&nbsp;сервисов</span>
         </a>
 
         <input type="checkbox" id="nav-toggle" class="nav-toggle" aria-label="Открыть меню">

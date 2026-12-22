@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>@yield('title', 'Главная') — Магазин сервисов</title>
-    <meta name="description" content="Магазин облачных сервисов с отзывами и рейтингами">
+    <title>@yield('title', 'Главная') — Каталог сервисов</title>
+    <meta name="description" content="Каталог облачных сервисов с отзывами и рейтингами">
     <link rel="icon" href="{{ asset('img/favicon.svg') }}" type="image/svg+xml">
     <link rel="stylesheet" href="{{ asset('css/themes.css') }}">
     <link rel="stylesheet" href="{{ asset('css/main.css') }}">

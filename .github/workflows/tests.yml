@@ -89,6 +89,6 @@ jobs:
         run: |
           set "PATH=C:\Program Files\Git\bin;C:\Program Files\Git\usr\bin;%PATH%"
           where sh || exit /b 1
-          make down
+          make -n down
       - name: Файл docker-compose.yml читается
         run: docker compose config --quiet
